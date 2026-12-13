@@ -44,7 +44,6 @@ main() (
   curl -qfsSL --proto '=https' --max-time 60 --retry 2 "$base/glimtop.gpg" -o "$tmp/key"
   printf '%s  %s\n' "$digest" "$tmp/key" | sha256sum --check --status || fail 'Signing key checksum mismatch.'
   printf 'Verified Glimtop key. Configuring %s\n' "$src"
-  if (( EUID != 0 )); then sudo -v; fi
   "${admin[@]}" install -d -m 0755 /etc/apt/keyrings
   "${admin[@]}" install -m 0644 "$tmp/key" "$key"
   "${admin[@]}" install -m 0644 "$tmp/source" "$src"
