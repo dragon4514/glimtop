@@ -1,0 +1,35 @@
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Sun, 13 Dec 2026 16:11:05 +0000
+Label: Glimtop
+Origin: Glimtop
+Suite: stable
+MD5Sum:
+ 4333c3ed5f62fb22f1ab6bb6928e2f8f              465 main/binary-amd64/Packages
+ 79ab19f5277fc28270c384ebfd9f085b              361 main/binary-amd64/Packages.gz
+ d0d10ff81329e80be2dddac73e5de27e              432 main/binary-amd64/Packages.xz
+ b3a2fc329b1633c915e764e692788c84              465 main/binary-arm64/Packages
+ e97a7a46c374fa42253d93fb1ec0638b              359 main/binary-arm64/Packages.gz
+ 4977e28edf543f53e1a23cbce65c8bba              432 main/binary-arm64/Packages.xz
+SHA1:
+ d0d99331a82ae42c4f1926bc2e55500e758a612c              465 main/binary-amd64/Packages
+ 6127cc590a49deb286e4d879e88f4beeb1bd0ed1              361 main/binary-amd64/Packages.gz
+ d207171a3b78923cbdaf920c8a1c607d88160e47              432 main/binary-amd64/Packages.xz
+ 745a77ac809736148d2bc5df30b2d7d3af42cbdc              465 main/binary-arm64/Packages
+ 9c12cfcbb79cb64ec2174ffa5607ddd67a814776              359 main/binary-arm64/Packages.gz
+ 7f8b5c6e1624e87a919dfd5f832504c6d85c34b7              432 main/binary-arm64/Packages.xz
+SHA256:
+ 6f31be6d5f23c34ecec768c08d7913447df14d28fc7282a5c17422a47c747f23              465 main/binary-amd64/Packages
+ 654660d6649c7feef0331bc77b4da0afc7ffd6bdd6cbba8b1129a68a8efcfacd              361 main/binary-amd64/Packages.gz
+ 477334e8f9edf9149c1536728327bd66d7a459852330f35c5f595cc282df24a5              432 main/binary-amd64/Packages.xz
+ 49ac064db147a0af5756abfdbdaaeb40311cccdecb6129696b5558a816a79466              465 main/binary-arm64/Packages
+ bd6fbf3dedefcdcaef67799c3cfb5dab6b12dace9f56237a51713ea11f807d0b              359 main/binary-arm64/Packages.gz
+ 78305a705002d6a85d5a49e082e5cb243822c5ef1e834a787ed7cc5b4c16eed6              432 main/binary-arm64/Packages.xz
+SHA512:
+ 62ebcd538a0daca5d45ded10fa0b179a59f223ee958983e2eaaafa7aef6aa5544a9a605d45c9b7cfe70a40c35b914bd2185e7b64c5815f1424103aea07655127              465 main/binary-amd64/Packages
+ 7975bc4e0fbd64e6f5e93333ea0f4144a01c9830f953a697414311f28527a31706408a356760e3ec66a41fbf82875e1b49214327b1171361c00850df252fdf69              361 main/binary-amd64/Packages.gz
+ f971199c6233e95fce5d726f2f77e1b67b3e7c4d834d0cbe50898340075f0f51fa0024ec7adc1765c530fa7e1fa4a6cd7cbf0257331215a86b60424cc6fd1a38              432 main/binary-amd64/Packages.xz
+ 920a890c477bc1af5985e5b23d7fb55438e2cfa8f4917e6664271bca45e3b6ac360f6e8ebda9c82c7560f71a1e52414d07e64781ee1fbaf19d32e3ff3b7d5688              465 main/binary-arm64/Packages
+ cdfeb02a5cdf8f6f272cc602d3701697392c158c02b71c3cc0114930a812aa6827b57dafd0af9f02ae4cdfe8c552097e8c850847980a3a94ad149f0ff666a256              359 main/binary-arm64/Packages.gz
+ e12bc32366e6f0e11a8a9ac5b31ab1ddffb119b45563d923e866345bc5ea50c99523834bc49d66a2dd73f9b0646ef2761b3133513e05dd845283fba39f60bd2b              432 main/binary-arm64/Packages.xz

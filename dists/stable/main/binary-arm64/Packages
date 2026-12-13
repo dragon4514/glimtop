@@ -1,0 +1,14 @@
+Package: glimtop
+Version: 0.9.1
+Architecture: arm64
+Maintainer: Glimtop contributors
+Depends: libc6 (>= 2.31), libgcc-s1
+Filename: pool/main/g/glimtop/glimtop_0.9.1_arm64.deb
+Size: 517684
+MD5sum: 119dd96d9b79af8b8353e717b6a5c866
+SHA1: 9947be79c4f58376ed8f2fe8ca45f1b73bcfc350
+SHA256: d35b67e9a19e88d82aa5f9fb78310c4171aa891406b4802a1f1c26eb57ee07eb
+Section: utils
+Priority: optional
+Description: Linux terminal resource monitor with process history and GPU trends
+
