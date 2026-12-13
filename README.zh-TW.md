@@ -6,13 +6,23 @@
 
 同時查看 CPU、記憶體和 GPU 用量。負載突然升高又回落時，按 **t** 回到歷史紀錄中的整機 CPU 峰值，選取程序再按 **Enter**，就能對照程序與系統的趨勢。
 
-**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [Ubuntu / Debian · APT](#apt) &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [版本說明](releases/v0.9.1.md)
+## 一行安裝 · Ubuntu / Debian
+
+```sh
+curl -fsSL https://dragon4514.github.io/glimtop/install.sh | bash
+```
+
+支援 amd64 和 arm64，需要 Bash、curl 和 glibc 2.31 以上。腳本會驗證公鑰、加入已簽章的 APT 來源並安裝 Glimtop。系統可能要求輸入 sudo 密碼。
+
+安裝後輸入 `glimtop` 啟動。[檢視安裝腳本](https://github.com/dragon4514/glimtop/blob/gh-pages/install.sh) · [手動設定 APT](#apt)
+
+**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [版本說明](releases/v0.9.1.md)
 
 ![Glimtop 系統總覽，顯示 CPU、記憶體、GPU 和選取的程序](docs/images/overview-zh.png)
 
 <a id="apt"></a>
 
-## Ubuntu / Debian · APT
+## 手動設定 APT
 
 支援 amd64 與 arm64，需要 glibc 2.31 以上及 curl。第一次使用[已簽章的 APT 套件庫](https://dragon4514.github.io/glimtop/)時，執行下列指令。指令會先核對公鑰，再將它限定給這個來源使用。
 

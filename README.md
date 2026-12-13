@@ -6,13 +6,23 @@
 
 Watch CPU, memory and GPU activity together. When a spike passes, press **t** to revisit the highest CPU sample in history, then **Enter** to inspect a process alongside the system charts.
 
-**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [Ubuntu / Debian · APT](#apt) &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [Release notes](releases/v0.9.1.md)
+## One-line install · Ubuntu / Debian
+
+```sh
+curl -fsSL https://dragon4514.github.io/glimtop/install.sh | bash
+```
+
+For amd64 and arm64 with Bash, curl and glibc 2.31+. The installer verifies the key, adds the signed APT repository and installs Glimtop. You may be prompted for your sudo password.
+
+Launch with `glimtop --lang en`. [Review the installer](https://github.com/dragon4514/glimtop/blob/gh-pages/install.sh) · [Manual APT setup](#apt)
+
+**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [Release notes](releases/v0.9.1.md)
 
 ![Glimtop overview showing CPU, RAM, GPU and the selected process](docs/images/overview-en.png)
 
 <a id="apt"></a>
 
-## Ubuntu / Debian · APT
+## Manual APT setup
 
 Use the [signed APT repository](https://dragon4514.github.io/glimtop/) on amd64 or arm64 with glibc 2.31 or newer. Run this once with curl installed. It checks the public key before adding it and restricts that key to this source.
 
