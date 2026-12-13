@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><title>Glimtop</title><defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#95ffdd"/><stop offset=".55" stop-color="#3cebc4"/><stop offset="1" stop-color="#45adff"/></linearGradient>
+<linearGradient id="b"><stop stop-color="#0c1421"/><stop offset="1" stop-color="#14253b"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="#0b1422"/>
+<path fill="url(#a)" d="M107 37 94 47A36 36 0 1 0 98 77H77V62H115V69A51 51 0 1 1 107 37Z"/>
+<path fill="#50f5ce" d="M42 58h9v19h-9zM57 47h9v30h-9zM72 36h9v20h-9z"/></svg>
