@@ -6,11 +6,47 @@
 
 Watch CPU, memory and GPU activity together. When a spike passes, press **t** to revisit the highest CPU sample in history, then **Enter** to inspect a process alongside the system charts.
 
-**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [Ubuntu / Debian](#deb) &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [Release notes](releases/v0.9.1.md)
+**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [Ubuntu / Debian · APT](#apt) &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [Release notes](releases/v0.9.1.md)
 
 ![Glimtop overview showing CPU, RAM, GPU and the selected process](docs/images/overview-en.png)
 
-## Install
+<a id="apt"></a>
+
+## Ubuntu / Debian · APT
+
+Use the [signed APT repository](https://dragon4514.github.io/glimtop/) on amd64 or arm64 with glibc 2.31 or newer. Run this once with curl installed. It checks the public key before adding it and restricts that key to this source.
+
+```sh
+(
+  set -eu
+  key=$(mktemp)
+  trap 'rm -f "$key"' EXIT
+  curl -fsSL https://dragon4514.github.io/glimtop/glimtop.gpg -o "$key"
+  echo "deeb15d4efd399abb7fe0a9d4945e1e58f2a3e840de704ddaa6f7c586c8fb0fe  $key" | sha256sum -c -
+  sudo install -d -m 0755 /etc/apt/keyrings
+  sudo install -m 0644 "$key" /etc/apt/keyrings/glimtop.gpg
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/glimtop.gpg] https://dragon4514.github.io/glimtop/ stable main" | sudo tee /etc/apt/sources.list.d/glimtop.list
+  sudo apt update
+  sudo apt install glimtop
+)
+```
+
+Launch with `glimtop --lang en`. To update later, run `sudo apt update && sudo apt install --only-upgrade glimtop`.
+
+<details>
+<summary>Key fingerprint and removal</summary>
+
+[glimtop.gpg](https://dragon4514.github.io/glimtop/glimtop.gpg) · `1344BF667AEE68785EAFE9BB9900A5FCB9555B4F`
+
+```sh
+sudo apt remove glimtop
+sudo rm -f /etc/apt/sources.list.d/glimtop.list /etc/apt/keyrings/glimtop.gpg
+sudo apt update
+```
+
+</details>
+
+## Manual downloads
 
 Run `uname -m` to identify your CPU. Choose one package below and open its **Download raw file** button on GitHub. Linux binaries require glibc 2.31 or newer and libgcc_s.
 

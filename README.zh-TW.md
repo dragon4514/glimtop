@@ -6,11 +6,47 @@
 
 同時查看 CPU、記憶體和 GPU 用量。負載突然升高又回落時，按 **t** 回到歷史紀錄中的整機 CPU 峰值，選取程序再按 **Enter**，就能對照程序與系統的趨勢。
 
-**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [Ubuntu / Debian](#deb) &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [版本說明](releases/v0.9.1.md)
+**[↓ x86-64](dist/v0.9.1/glimtop-0.9.1-linux-x86_64.tar.gz)** &nbsp; · &nbsp; **[↓ ARM64](dist/v0.9.1/glimtop-0.9.1-linux-aarch64.tar.gz)** &nbsp; · &nbsp; [Ubuntu / Debian · APT](#apt) &nbsp; · &nbsp; [SHA256](dist/v0.9.1/SHA256SUMS) &nbsp; · &nbsp; [版本說明](releases/v0.9.1.md)
 
 ![Glimtop 系統總覽，顯示 CPU、記憶體、GPU 和選取的程序](docs/images/overview-zh.png)
 
-## 安裝
+<a id="apt"></a>
+
+## Ubuntu / Debian · APT
+
+支援 amd64 與 arm64，需要 glibc 2.31 以上及 curl。第一次使用[已簽章的 APT 套件庫](https://dragon4514.github.io/glimtop/)時，執行下列指令。指令會先核對公鑰，再將它限定給這個來源使用。
+
+```sh
+(
+  set -eu
+  key=$(mktemp)
+  trap 'rm -f "$key"' EXIT
+  curl -fsSL https://dragon4514.github.io/glimtop/glimtop.gpg -o "$key"
+  echo "deeb15d4efd399abb7fe0a9d4945e1e58f2a3e840de704ddaa6f7c586c8fb0fe  $key" | sha256sum -c -
+  sudo install -d -m 0755 /etc/apt/keyrings
+  sudo install -m 0644 "$key" /etc/apt/keyrings/glimtop.gpg
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/glimtop.gpg] https://dragon4514.github.io/glimtop/ stable main" | sudo tee /etc/apt/sources.list.d/glimtop.list
+  sudo apt update
+  sudo apt install glimtop
+)
+```
+
+執行 `glimtop` 啟動。日後可用 `sudo apt update && sudo apt install --only-upgrade glimtop` 更新。
+
+<details>
+<summary>公鑰指紋與移除方式</summary>
+
+[glimtop.gpg](https://dragon4514.github.io/glimtop/glimtop.gpg) · `1344BF667AEE68785EAFE9BB9900A5FCB9555B4F`
+
+```sh
+sudo apt remove glimtop
+sudo rm -f /etc/apt/sources.list.d/glimtop.list /etc/apt/keyrings/glimtop.gpg
+sudo apt update
+```
+
+</details>
+
+## 手動下載
 
 執行 `uname -m` 確認處理器架構。從下表選一個套件，進入 GitHub 檔案頁後按 **Download raw file** 下載。Linux 執行檔需要 glibc 2.31 以上與 libgcc_s。
 
