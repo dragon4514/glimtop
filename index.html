@@ -2,22 +2,11 @@
 <style>body{margin:0;background:#0a101b;color:#eaf1fc;font:17px/1.6 system-ui}main{max-width:900px;margin:5vw auto;padding:0 24px}header{display:flex;align-items:center;gap:18px}a{color:#77b7ff}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;margin:0}b,h2{color:#53ebcd}h2{font-size:19px;margin:34px 0 8px}pre{overflow:auto;padding:20px;background:#142135;border-radius:14px;border:1px solid #263954}code{font:15px/1.6 monospace;overflow-wrap:anywhere}p{color:#b5c6dc}button{float:right;background:#54ebc7;border:0;border-radius:6px;font-weight:bold;padding:8px 14px;cursor:pointer}footer{margin:40px 0}</style>
 <main><header><img src="logo.svg" width="80" alt=""><h1>Glimtop <b>APT</b></h1></header>
 <p>Debian &amp; Ubuntu · amd64 / arm64 · glibc 2.31+</p>
-<h2>Install · 首次安裝</h2>
-<p>Run in a Linux terminal with curl installed. The commands verify the signing key before adding this source.<br>在已安裝 curl 的 Linux 終端機執行。指令會先核對公鑰，再加入軟體來源。</p>
+<h2>One-line install · 一行安裝</h2>
+<p>Run in a Debian or Ubuntu terminal with curl and Bash. The installer verifies the APT key, adds the signed repository and installs Glimtop. You may be prompted for your sudo password.<br>複製到 Debian 或 Ubuntu 終端機執行。腳本會檢查公鑰、加入已簽章的套件來源，並安裝 Glimtop。系統可能要求輸入 sudo 密碼。</p>
 <button onclick="navigator.clipboard.writeText(document.getElementById('setup').textContent).then(()=>this.textContent='Copied ✓')">Copy</button>
-<pre><code id="setup">(
-  set -eu
-  key=$(mktemp)
-  trap &#x27;rm -f &quot;$key&quot;&#x27; EXIT
-  curl -fsSL https://dragon4514.github.io/glimtop/glimtop.gpg -o &quot;$key&quot;
-  echo &quot;deeb15d4efd399abb7fe0a9d4945e1e58f2a3e840de704ddaa6f7c586c8fb0fe  $key&quot; | sha256sum -c -
-  sudo install -d -m 0755 /etc/apt/keyrings
-  sudo install -m 0644 &quot;$key&quot; /etc/apt/keyrings/glimtop.gpg
-  echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/glimtop.gpg] https://dragon4514.github.io/glimtop/ stable main&quot; | sudo tee /etc/apt/sources.list.d/glimtop.list
-  sudo apt update
-  sudo apt install glimtop
-)
-</code></pre>
+<pre><code id="setup">curl -fsSL https://dragon4514.github.io/glimtop/install.sh | bash</code></pre>
+<p><a href="https://github.com/dragon4514/glimtop/blob/gh-pages/install.sh">Review installer · 檢視腳本</a> &nbsp; · &nbsp; <a href="https://github.com/dragon4514/glimtop#apt">Manual setup · 手動設定</a></p>
 <h2>Launch · 啟動</h2><pre>glimtop</pre>
 <h2>Update · 更新</h2><pre>sudo apt update &amp;&amp; sudo apt install --only-upgrade glimtop</pre>
 <h2>Signing key · 公鑰指紋</h2><code>1344BF667AEE68785EAFE9BB9900A5FCB9555B4F</code>
